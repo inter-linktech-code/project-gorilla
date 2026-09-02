@@ -1,0 +1,1718 @@
+/* =========================================================
+   PROJECT GORILLA — IMPACT PAGE
+   ========================================================= */
+
+.impact-page {
+  --impact-forest-950: #06140f;
+  --impact-forest-900: #0a2118;
+  --impact-forest-800: #103326;
+  --impact-forest-700: #174635;
+  --impact-earth-600: #806445;
+  --impact-earth-500: #a3835c;
+  --impact-sand-100: #f5f1e8;
+  --impact-sand-200: #e8e1d4;
+  --impact-white: #ffffff;
+  --impact-black: #101310;
+  --impact-text: #172019;
+  --impact-muted: #68716b;
+
+  background: var(--impact-sand-100);
+  color: var(--impact-text);
+  overflow: hidden;
+}
+
+.impact-page *,
+.impact-page *::before,
+.impact-page *::after {
+  box-sizing: border-box;
+}
+
+.impact-container {
+  width: min(1240px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+
+.impact-page h1,
+.impact-page h2,
+.impact-page h3,
+.impact-page p {
+  margin-top: 0;
+}
+
+.impact-page h1,
+.impact-page h2,
+.impact-page h3 {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+.impact-page p {
+  font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+}
+
+
+/* =========================================================
+   KICKERS / LABELS
+   ========================================================= */
+
+.impact-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--impact-earth-600);
+  font-family: "Manrope", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.impact-kicker::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.impact-kicker--light {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.impact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 54px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  font-family: "Manrope", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.impact-btn svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.3s ease;
+}
+
+.impact-btn:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.impact-btn:hover {
+  transform: translateY(-2px);
+}
+
+.impact-btn--light {
+  background: var(--impact-white);
+  color: var(--impact-forest-950);
+}
+
+.impact-btn--light:hover {
+  background: var(--impact-sand-200);
+}
+
+.impact-btn--outline {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--impact-white);
+  background: transparent;
+}
+
+.impact-btn--outline:hover {
+  border-color: var(--impact-white);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.impact-hero {
+  position: relative;
+  min-height: min(850px, 92vh);
+  display: flex;
+  align-items: center;
+  background-color: var(--impact-forest-950);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  color: var(--impact-white);
+  overflow: hidden;
+}
+
+.impact-hero__bg,
+.impact-hero__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.impact-hero__bg {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 12, 8, 0.16) 0%,
+      rgba(3, 12, 8, 0.08) 40%,
+      rgba(3, 12, 8, 0.55) 100%
+    );
+}
+
+.impact-hero__overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 13, 9, 0.84) 0%,
+      rgba(3, 13, 9, 0.64) 36%,
+      rgba(3, 13, 9, 0.28) 68%,
+      rgba(3, 13, 9, 0.08) 100%
+    );
+}
+
+.impact-hero__content {
+  position: relative;
+  z-index: 2;
+  padding-top: 100px;
+  padding-bottom: 130px;
+}
+
+.impact-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.impact-eyebrow span {
+  width: 34px;
+  height: 1px;
+  background: var(--impact-earth-500);
+}
+
+.impact-hero h1 {
+  max-width: 780px;
+  margin-bottom: 30px;
+  font-size: clamp(72px, 9vw, 142px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.82;
+}
+
+.impact-hero h1 em {
+  color: var(--impact-earth-500);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.impact-hero__content > p {
+  max-width: 580px;
+  margin-bottom: 38px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.impact-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.impact-hero__bottom {
+  position: absolute;
+  right: 40px;
+  bottom: 34px;
+  left: 40px;
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+  gap: 50px;
+}
+
+.impact-hero__bottom > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.impact-hero__bottom span {
+  color: var(--impact-earth-500);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.impact-hero__bottom p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   INTRO
+   ========================================================= */
+
+.impact-intro {
+  padding: 145px 0;
+  background: var(--impact-sand-100);
+}
+
+.impact-intro__grid {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  gap: 70px;
+}
+
+.impact-section-number {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--impact-muted);
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.impact-section-number span {
+  color: var(--impact-earth-600);
+}
+
+.impact-intro__content {
+  max-width: 790px;
+}
+
+.impact-intro__content .impact-kicker {
+  margin-bottom: 25px;
+}
+
+.impact-intro__content h2 {
+  margin-bottom: 38px;
+  font-size: clamp(60px, 7vw, 105px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+}
+
+.impact-intro__content h2 em {
+  color: var(--impact-earth-600);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+}
+
+.impact-intro__content p {
+  max-width: 680px;
+  margin-bottom: 22px;
+  color: var(--impact-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.impact-intro__content .impact-intro__lead {
+  color: var(--impact-text);
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+
+/* =========================================================
+   THREE PILLARS
+   ========================================================= */
+
+.impact-pillars {
+  padding: 125px 0;
+  background: var(--impact-white);
+}
+
+.impact-section-heading {
+  display: grid;
+  grid-template-columns: 1fr 390px;
+  gap: 80px;
+  align-items: end;
+  margin-bottom: 75px;
+}
+
+.impact-section-heading h2 {
+  margin: 18px 0 0;
+  font-size: clamp(56px, 6vw, 88px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.impact-section-heading h2 em {
+  color: var(--impact-earth-600);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+}
+
+.impact-section-heading > p {
+  margin: 0;
+  color: var(--impact-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.impact-pillars__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #d9d7cf;
+  border-left: 1px solid #d9d7cf;
+}
+
+.impact-pillar {
+  min-height: 420px;
+  padding: 32px;
+  border-right: 1px solid #d9d7cf;
+  border-bottom: 1px solid #d9d7cf;
+  transition:
+    background 0.35s ease,
+    transform 0.35s ease;
+}
+
+.impact-pillar:hover {
+  background: var(--impact-sand-100);
+  transform: translateY(-4px);
+}
+
+.impact-pillar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 80px;
+}
+
+.impact-pillar__top > span {
+  color: var(--impact-earth-600);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 14px;
+}
+
+.impact-pillar__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #d5d0c5;
+  color: var(--impact-forest-800);
+}
+
+.impact-pillar__icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.impact-pillar__label {
+  display: block;
+  max-width: 260px;
+  margin-bottom: 13px;
+  color: var(--impact-earth-600);
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.impact-pillar h3 {
+  margin-bottom: 20px;
+  color: var(--impact-forest-900);
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.impact-pillar p {
+  max-width: 330px;
+  margin-bottom: 35px;
+  color: var(--impact-muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.impact-pillar__line {
+  width: 42px;
+  height: 1px;
+  background: var(--impact-earth-500);
+}
+
+
+/* =========================================================
+   STATEMENT
+   ========================================================= */
+
+.impact-statement {
+  position: relative;
+  min-height: 760px;
+  display: flex;
+  align-items: center;
+  background-color: var(--impact-forest-950);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  color: var(--impact-white);
+  overflow: hidden;
+}
+
+.impact-statement__bg,
+.impact-statement__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.impact-statement__bg {
+  background: rgba(4, 17, 12, 0.18);
+}
+
+.impact-statement__overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 17, 12, 0.82) 0%,
+      rgba(4, 17, 12, 0.58) 43%,
+      rgba(4, 17, 12, 0.18) 100%
+    );
+}
+
+.impact-statement__content {
+  position: relative;
+  z-index: 2;
+}
+
+.impact-statement__content > span {
+  display: block;
+  margin-bottom: 30px;
+  color: var(--impact-earth-500);
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.impact-statement__content h2 {
+  max-width: 900px;
+  margin-bottom: 35px;
+  font-size: clamp(58px, 7.5vw, 112px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+}
+
+.impact-statement__content h2 em {
+  color: var(--impact-earth-500);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+}
+
+.impact-statement__content p {
+  max-width: 500px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.impact-statement__number {
+  position: absolute;
+  right: 42px;
+  bottom: 35px;
+  color: rgba(255, 255, 255, 0.38);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   IMPACT AREAS
+   ========================================================= */
+
+.impact-areas {
+  padding: 135px 0;
+  background: var(--impact-sand-100);
+}
+
+.impact-section-heading--areas {
+  margin-bottom: 65px;
+}
+
+.impact-areas__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid #d7d2c7;
+  border-left: 1px solid #d7d2c7;
+}
+
+.impact-area {
+  position: relative;
+  min-height: 330px;
+  padding: 32px 35px 38px;
+  border-right: 1px solid #d7d2c7;
+  border-bottom: 1px solid #d7d2c7;
+  transition:
+    background 0.35s ease,
+    transform 0.35s ease;
+}
+
+.impact-area:hover {
+  background: var(--impact-white);
+  transform: translateY(-3px);
+}
+
+.impact-area__number {
+  color: var(--impact-earth-600);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 14px;
+}
+
+.impact-area__icon {
+  position: absolute;
+  top: 30px;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border: 1px solid #d5d0c5;
+  color: var(--impact-forest-800);
+}
+
+.impact-area__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.impact-area h3 {
+  max-width: 430px;
+  margin: 75px 0 18px;
+  color: var(--impact-forest-900);
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.impact-area p {
+  max-width: 500px;
+  margin: 0;
+  color: var(--impact-muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.impact-area__arrow {
+  position: absolute;
+  right: 35px;
+  bottom: 32px;
+  color: var(--impact-earth-600);
+}
+
+.impact-area__arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+
+/* =========================================================
+   LANDSCAPE SECTIONS
+   ========================================================= */
+
+.impact-landscape {
+  min-height: 760px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.impact-landscape__image {
+  min-height: 760px;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.impact-landscape--bwindi .impact-landscape__image {
+  order: 1;
+}
+
+.impact-landscape--bwindi .impact-landscape__content {
+  order: 2;
+  background: var(--impact-forest-800);
+  color: var(--impact-white);
+}
+
+.impact-landscape--kibale .impact-landscape__content {
+  order: 1;
+  background: var(--impact-sand-100);
+  color: var(--impact-text);
+}
+
+.impact-landscape--kibale .impact-landscape__image {
+  order: 2;
+}
+
+.impact-landscape__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px clamp(45px, 7vw, 105px);
+}
+
+.impact-landscape__number {
+  position: absolute;
+  top: 42px;
+  right: 48px;
+  color: var(--impact-earth-500);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 13px;
+}
+
+.impact-landscape__content .impact-kicker {
+  margin-bottom: 25px;
+}
+
+.impact-landscape__content h2 {
+  margin-bottom: 35px;
+  font-size: clamp(58px, 6vw, 90px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.87;
+}
+
+.impact-landscape__content h2 em {
+  color: var(--impact-earth-500);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+}
+
+.impact-landscape__content p {
+  max-width: 500px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.impact-landscape--bwindi .impact-landscape__content p {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.impact-landscape--kibale .impact-landscape__content p {
+  color: var(--impact-muted);
+}
+
+.impact-landscape__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  width: fit-content;
+  margin-top: 25px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  color: var(--impact-white);
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: gap 0.3s ease;
+}
+
+.impact-landscape__link:hover {
+  gap: 16px;
+}
+
+.impact-landscape__link svg {
+  width: 15px;
+  height: 15px;
+}
+
+.impact-landscape__link--dark {
+  border-color: rgba(23, 32, 25, 0.3);
+  color: var(--impact-forest-900);
+}
+
+
+/* =========================================================
+   GORILLA RUN
+   ========================================================= */
+
+.impact-run {
+  position: relative;
+  min-height: 720px;
+  display: flex;
+  align-items: center;
+  background-color: var(--impact-forest-950);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  color: var(--impact-white);
+  overflow: hidden;
+}
+
+.impact-run__bg,
+.impact-run__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.impact-run__bg {
+  background: rgba(4, 17, 12, 0.2);
+}
+
+.impact-run__overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 14, 9, 0.9) 0%,
+      rgba(3, 14, 9, 0.66) 42%,
+      rgba(3, 14, 9, 0.25) 75%,
+      rgba(3, 14, 9, 0.1) 100%
+    );
+}
+
+.impact-run__content {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+}
+
+.impact-run__content h2 {
+  max-width: 750px;
+  margin: 25px 0 30px;
+  font-size: clamp(65px, 8vw, 120px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.84;
+}
+
+.impact-run__content h2 em {
+  color: var(--impact-earth-500);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+}
+
+.impact-run__content > p {
+  max-width: 560px;
+  margin-bottom: 40px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.impact-run__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-bottom: 42px;
+}
+
+.impact-run__features > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 130px;
+  padding: 14px 22px;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.impact-run__features > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.impact-run__features svg {
+  width: 16px;
+  height: 16px;
+  color: var(--impact-earth-500);
+}
+
+.impact-run__features span {
+  color: rgba(255, 255, 255, 0.72);
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   IMPACT PRINCIPLE
+   ========================================================= */
+
+.impact-principle {
+  padding: 150px 0;
+  background: var(--impact-white);
+}
+
+.impact-principle__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 110px;
+  align-items: center;
+}
+
+.impact-principle__visual {
+  position: relative;
+  width: min(470px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.impact-principle__circle {
+  position: absolute;
+  inset: 7%;
+  border: 1px solid #d5d0c5;
+  border-radius: 50%;
+}
+
+.impact-principle__circle span {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 115px;
+  height: 115px;
+  border: 1px solid #d5d0c5;
+  border-radius: 50%;
+  background: var(--impact-sand-100);
+  color: var(--impact-forest-800);
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.impact-principle__circle span:nth-child(1) {
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.impact-principle__circle span:nth-child(2) {
+  right: -35px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.impact-principle__circle span:nth-child(3) {
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.impact-principle__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: var(--impact-forest-800);
+  color: var(--impact-white);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.impact-principle__center svg {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 10px;
+  color: var(--impact-earth-500);
+}
+
+.impact-principle__center span {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 20px;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.impact-principle__content .impact-kicker {
+  margin-bottom: 25px;
+}
+
+.impact-principle__content h2 {
+  margin-bottom: 35px;
+  font-size: clamp(58px, 6vw, 90px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.87;
+}
+
+.impact-principle__content h2 em {
+  color: var(--impact-earth-600);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+}
+
+.impact-principle__content p {
+  max-width: 540px;
+  margin-bottom: 20px;
+  color: var(--impact-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+
+/* =========================================================
+   FINAL CTA
+   ========================================================= */
+
+.impact-final {
+  position: relative;
+  min-height: 760px;
+  display: flex;
+  align-items: center;
+  background-color: var(--impact-forest-950);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  color: var(--impact-white);
+  overflow: hidden;
+}
+
+.impact-final__bg,
+.impact-final__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.impact-final__bg {
+  background: rgba(3, 14, 9, 0.2);
+}
+
+.impact-final__overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 14, 9, 0.88) 0%,
+      rgba(3, 14, 9, 0.66) 40%,
+      rgba(3, 14, 9, 0.25) 75%,
+      rgba(3, 14, 9, 0.1) 100%
+    );
+}
+
+.impact-final__content {
+  position: relative;
+  z-index: 2;
+}
+
+.impact-final__content .impact-kicker {
+  margin-bottom: 28px;
+}
+
+.impact-final__content h2 {
+  max-width: 900px;
+  margin-bottom: 32px;
+  font-size: clamp(58px, 7.5vw, 112px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.84;
+}
+
+.impact-final__content h2 em {
+  color: var(--impact-earth-500);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+}
+
+.impact-final__content > p {
+  max-width: 550px;
+  margin-bottom: 38px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.impact-final__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+
+/* =========================================================
+   BOTTOM NAV
+   ========================================================= */
+
+.impact-bottom {
+  background: var(--impact-forest-950);
+  color: var(--impact-white);
+}
+
+.impact-bottom__inner {
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.impact-bottom__inner p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.impact-bottom__inner a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--impact-white);
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.impact-bottom__inner a svg {
+  width: 16px;
+  height: 16px;
+  color: var(--impact-earth-500);
+  transition: transform 0.3s ease;
+}
+
+.impact-bottom__inner a:hover svg {
+  transform: translate(3px, -3px);
+}
+
+
+/* =========================================================
+   LARGE TABLETS
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+  .impact-container {
+    width: min(100% - 60px, 900px);
+  }
+
+  .impact-hero h1 {
+    font-size: clamp(68px, 10vw, 105px);
+  }
+
+  .impact-intro__grid {
+    grid-template-columns: 20% 1fr;
+    gap: 45px;
+  }
+
+  .impact-section-heading {
+    grid-template-columns: 1fr 320px;
+    gap: 45px;
+  }
+
+  .impact-pillar {
+    padding: 27px;
+  }
+
+  .impact-pillar__top {
+    margin-bottom: 60px;
+  }
+
+  .impact-landscape__content {
+    padding: 75px 55px;
+  }
+
+  .impact-principle__grid {
+    gap: 60px;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+  .impact-container {
+    width: calc(100% - 44px);
+  }
+
+  /* HERO */
+
+  .impact-hero {
+    min-height: 760px;
+    background-position: center center;
+  }
+
+  .impact-hero__overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(3, 13, 9, 0.48) 0%,
+        rgba(3, 13, 9, 0.65) 45%,
+        rgba(3, 13, 9, 0.88) 100%
+      );
+  }
+
+  .impact-hero__content {
+    padding-top: 120px;
+    padding-bottom: 130px;
+  }
+
+  .impact-hero h1 {
+    max-width: 650px;
+    font-size: clamp(65px, 12vw, 100px);
+  }
+
+  .impact-hero__bottom {
+    right: 22px;
+    bottom: 24px;
+    left: 22px;
+    justify-content: flex-start;
+    gap: 28px;
+  }
+
+  /* INTRO */
+
+  .impact-intro {
+    padding: 100px 0;
+  }
+
+  .impact-intro__grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .impact-intro__content {
+    max-width: 720px;
+  }
+
+  /* PILLARS */
+
+  .impact-pillars {
+    padding: 100px 0;
+  }
+
+  .impact-section-heading {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-bottom: 55px;
+  }
+
+  .impact-pillars__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .impact-pillar {
+    min-height: 350px;
+  }
+
+  /* STATEMENT */
+
+  .impact-statement {
+    min-height: 650px;
+    background-position: center center;
+  }
+
+  /* AREAS */
+
+  .impact-areas {
+    padding: 100px 0;
+  }
+
+  .impact-areas__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* LANDSCAPES */
+
+  .impact-landscape {
+    min-height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .impact-landscape__image {
+    min-height: 550px;
+  }
+
+  .impact-landscape--bwindi .impact-landscape__image {
+    order: 1;
+  }
+
+  .impact-landscape--bwindi .impact-landscape__content {
+    order: 2;
+  }
+
+  .impact-landscape--kibale .impact-landscape__content {
+    order: 2;
+  }
+
+  .impact-landscape--kibale .impact-landscape__image {
+    order: 1;
+  }
+
+  .impact-landscape__content {
+    min-height: 620px;
+    padding: 80px 44px;
+  }
+
+  /* RUN */
+
+  .impact-run {
+    min-height: 650px;
+  }
+
+  .impact-run__overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(3, 14, 9, 0.35) 0%,
+        rgba(3, 14, 9, 0.85) 100%
+      );
+  }
+
+  /* PRINCIPLE */
+
+  .impact-principle {
+    padding: 100px 0;
+  }
+
+  .impact-principle__grid {
+    grid-template-columns: 1fr;
+    gap: 90px;
+  }
+
+  .impact-principle__visual {
+    width: min(430px, 85vw);
+  }
+
+  /* FINAL */
+
+  .impact-final {
+    min-height: 680px;
+    background-position: center center;
+  }
+
+  .impact-final__overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(3, 14, 9, 0.35) 0%,
+        rgba(3, 14, 9, 0.88) 100%
+      );
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 560px) {
+
+  .impact-container {
+    width: calc(100% - 34px);
+  }
+
+  /* BUTTONS */
+
+  .impact-btn {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  /* HERO */
+
+  .impact-hero {
+    min-height: 720px;
+    background-position: 56% center;
+  }
+
+  .impact-hero__content {
+    padding-top: 105px;
+    padding-bottom: 135px;
+  }
+
+  .impact-eyebrow {
+    margin-bottom: 24px;
+    font-size: 9px;
+  }
+
+  .impact-hero h1 {
+    margin-bottom: 25px;
+    font-size: clamp(59px, 17vw, 82px);
+    line-height: 0.84;
+  }
+
+  .impact-hero__content > p {
+    max-width: 100%;
+    margin-bottom: 30px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .impact-hero__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .impact-hero__bottom {
+    flex-wrap: wrap;
+    gap: 14px 24px;
+  }
+
+  .impact-hero__bottom > div {
+    gap: 8px;
+  }
+
+  .impact-hero__bottom p {
+    font-size: 8px;
+  }
+
+  /* INTRO */
+
+  .impact-intro {
+    padding: 80px 0;
+  }
+
+  .impact-section-number {
+    font-size: 9px;
+  }
+
+  .impact-intro__content .impact-kicker {
+    margin-bottom: 20px;
+  }
+
+  .impact-intro__content h2 {
+    margin-bottom: 30px;
+    font-size: clamp(52px, 15vw, 72px);
+  }
+
+  .impact-intro__content .impact-intro__lead {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .impact-intro__content p {
+    font-size: 12.5px;
+    line-height: 1.8;
+  }
+
+  /* PILLARS */
+
+  .impact-pillars {
+    padding: 80px 0;
+  }
+
+  .impact-section-heading {
+    margin-bottom: 45px;
+  }
+
+  .impact-section-heading h2 {
+    font-size: clamp(50px, 14vw, 70px);
+  }
+
+  .impact-section-heading > p {
+    font-size: 12.5px;
+  }
+
+  .impact-pillar {
+    min-height: 340px;
+    padding: 25px;
+  }
+
+  .impact-pillar__top {
+    margin-bottom: 55px;
+  }
+
+  .impact-pillar__label {
+    font-size: 9px;
+  }
+
+  .impact-pillar h3 {
+    font-size: 34px;
+  }
+
+  .impact-pillar p {
+    font-size: 12px;
+  }
+
+  /* STATEMENT */
+
+  .impact-statement {
+    min-height: 580px;
+    background-position: 55% center;
+  }
+
+  .impact-statement__overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(4, 17, 12, 0.4) 0%,
+        rgba(4, 17, 12, 0.9) 100%
+      );
+  }
+
+  .impact-statement__content h2 {
+    margin-bottom: 25px;
+    font-size: clamp(50px, 14vw, 70px);
+  }
+
+  .impact-statement__content p {
+    font-size: 12.5px;
+  }
+
+  .impact-statement__number {
+    right: 20px;
+    bottom: 20px;
+  }
+
+  /* AREAS */
+
+  .impact-areas {
+    padding: 80px 0;
+  }
+
+  .impact-area {
+    min-height: 350px;
+    padding: 25px;
+  }
+
+  .impact-area__icon {
+    top: 24px;
+    right: 24px;
+  }
+
+  .impact-area h3 {
+    margin-top: 72px;
+    font-size: 34px;
+  }
+
+  .impact-area p {
+    font-size: 12px;
+  }
+
+  .impact-area__arrow {
+    right: 25px;
+    bottom: 25px;
+  }
+
+  /* LANDSCAPES */
+
+  .impact-landscape__image {
+    min-height: 430px;
+    background-position: center center;
+  }
+
+  .impact-landscape__content {
+    min-height: 580px;
+    padding: 70px 25px;
+  }
+
+  .impact-landscape__number {
+    top: 25px;
+    right: 25px;
+  }
+
+  .impact-landscape__content h2 {
+    font-size: clamp(50px, 14vw, 70px);
+  }
+
+  .impact-landscape__content p {
+    font-size: 12.5px;
+  }
+
+  /* RUN */
+
+  .impact-run {
+    min-height: 650px;
+    background-position: 55% center;
+  }
+
+  .impact-run__content h2 {
+    font-size: clamp(56px, 16vw, 80px);
+  }
+
+  .impact-run__content > p {
+    font-size: 12.5px;
+  }
+
+  .impact-run__features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 35px;
+  }
+
+  .impact-run__features > div,
+  .impact-run__features > div:first-child {
+    min-width: 0;
+    padding: 13px 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .impact-run__features > div:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  /* PRINCIPLE */
+
+  .impact-principle {
+    padding: 85px 0;
+  }
+
+  .impact-principle__grid {
+    gap: 80px;
+  }
+
+  .impact-principle__visual {
+    width: min(320px, 82vw);
+  }
+
+  .impact-principle__circle span {
+    width: 82px;
+    height: 82px;
+    font-size: 8px;
+  }
+
+  .impact-principle__circle span:nth-child(1) {
+    top: -20px;
+  }
+
+  .impact-principle__circle span:nth-child(2) {
+    right: -22px;
+  }
+
+  .impact-principle__circle span:nth-child(3) {
+    bottom: -20px;
+  }
+
+  .impact-principle__center {
+    width: 105px;
+    height: 105px;
+  }
+
+  .impact-principle__center svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .impact-principle__center span {
+    font-size: 16px;
+  }
+
+  .impact-principle__content h2 {
+    font-size: clamp(50px, 14vw, 70px);
+  }
+
+  .impact-principle__content p {
+    font-size: 12.5px;
+  }
+
+  /* FINAL */
+
+  .impact-final {
+    min-height: 650px;
+    background-position: 55% center;
+  }
+
+  .impact-final__content h2 {
+    font-size: clamp(50px, 14vw, 72px);
+  }
+
+  .impact-final__content > p {
+    font-size: 12.5px;
+  }
+
+  .impact-final__actions {
+    flex-direction: column;
+  }
+
+  /* BOTTOM */
+
+  .impact-bottom__inner {
+    min-height: 130px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .impact-bottom__inner p {
+    font-size: 9px;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL DEVICES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+  .impact-container {
+    width: calc(100% - 28px);
+  }
+
+  .impact-hero h1 {
+    font-size: 56px;
+  }
+
+  .impact-intro__content h2,
+  .impact-section-heading h2,
+  .impact-statement__content h2,
+  .impact-landscape__content h2,
+  .impact-principle__content h2,
+  .impact-final__content h2 {
+    font-size: 49px;
+  }
+
+  .impact-landscape__content {
+    padding: 65px 20px;
+  }
+
+  .impact-principle__visual {
+    width: 285px;
+  }
+}
