@@ -1,0 +1,644 @@
+
+/* ============================================================
+   PROJECT GORILLA
+   GET INVOLVED — APPLICATION MODALS
+   ============================================================ */
+
+.pg-pathway-button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.pg-pathway-button:focus-visible {
+  outline: 2px solid #a3835c;
+  outline-offset: 6px;
+}
+
+/* ============================================================
+   MODAL BACKDROP
+   ============================================================ */
+
+.pg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: rgba(3, 14, 9, 0.78);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  animation: pgBackdropIn 0.25s ease;
+}
+
+@keyframes pgBackdropIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   MODAL CONTAINER
+   ============================================================ */
+
+.pg-modal {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  width: min(1050px, 100%);
+  max-height: min(850px, 92vh);
+  min-height: 600px;
+  overflow: hidden;
+  background: #f8f6ef;
+  border-radius: 5px;
+  box-shadow: 0 35px 100px rgba(0, 0, 0, 0.35);
+  animation: pgModalIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes pgModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ============================================================
+   LEFT VISUAL PANEL
+   ============================================================ */
+
+.pg-modal__visual {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  background:
+    url("https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1100&q=85")
+    center / cover no-repeat;
+  color: #ffffff;
+}
+
+.pg-modal__visual-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(4, 20, 13, 0.3) 0%,
+      rgba(4, 20, 13, 0.28) 35%,
+      rgba(4, 20, 13, 0.94) 100%
+    );
+}
+
+.pg-modal__visual-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 600px;
+  padding: 42px;
+}
+
+.pg-modal__brand {
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+}
+
+.pg-modal__visual-bottom > span {
+  display: block;
+  margin-bottom: 22px;
+  color: #c4a47b;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.pg-modal__visual-bottom h3 {
+  margin: 0 0 22px;
+  color: #ffffff;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: clamp(45px, 5vw, 70px);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.pg-modal__visual-bottom h3 em {
+  color: #d0b38b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  text-transform: none;
+}
+
+.pg-modal__visual-bottom p {
+  max-width: 310px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.pg-modal__visual-number {
+  position: absolute;
+  right: 30px;
+  bottom: 20px;
+  color: rgba(255, 255, 255, 0.08);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 130px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ============================================================
+   RIGHT FORM PANEL
+   ============================================================ */
+
+.pg-modal__main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 65px 55px 40px;
+  background: #f8f6ef;
+  scrollbar-width: thin;
+  scrollbar-color: #a3835c #ece8dd;
+}
+
+.pg-modal__close {
+  position: absolute;
+  z-index: 5;
+  top: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border: 1px solid #ddd8cc;
+  border-radius: 50%;
+  background: transparent;
+  color: #193527;
+  font-size: 19px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.pg-modal__close:hover {
+  background: #103326;
+  border-color: #103326;
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.pg-modal__heading {
+  margin-bottom: 35px;
+  padding-right: 15px;
+}
+
+.pg-modal__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: #8b6e4e;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.pg-modal__eyebrow > span {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: #a3835c;
+}
+
+.pg-modal__heading h2 {
+  margin: 0 0 15px;
+  color: #10291d;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: clamp(48px, 5vw, 65px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.pg-modal__heading p {
+  max-width: 480px;
+  margin: 0;
+  color: #747a70;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* ============================================================
+   FORM GRID
+   ============================================================ */
+
+.pg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+}
+
+.pg-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 21px 17px;
+}
+
+.pg-form-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 9px;
+}
+
+.pg-form-field--full {
+  grid-column: 1 / -1;
+}
+
+.pg-form-field label {
+  color: #26372c;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.035em;
+}
+
+.pg-form-field label span {
+  color: #a36c43;
+}
+
+.pg-form-field input,
+.pg-form-field select,
+.pg-form-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 15px;
+  border: 1px solid #dedbd1;
+  border-radius: 2px;
+  outline: none;
+  background: #ffffff;
+  color: #18291e;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 11px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.pg-form-field input {
+  height: 47px;
+}
+
+.pg-form-field select {
+  height: 47px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: 40px;
+}
+
+.pg-form-field textarea {
+  min-height: 115px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+.pg-form-field input::placeholder,
+.pg-form-field textarea::placeholder {
+  color: #a3a69e;
+}
+
+.pg-form-field input:focus,
+.pg-form-field select:focus,
+.pg-form-field textarea:focus {
+  border-color: #8a704e;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(163, 131, 92, 0.12);
+}
+
+.pg-select-wrap {
+  position: relative;
+}
+
+.pg-select-wrap > svg {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  color: #8a704e;
+  font-size: 14px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* ============================================================
+   FORM FOOTER
+   ============================================================ */
+
+.pg-form__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 24px;
+  border-top: 1px solid #e4e0d6;
+}
+
+.pg-form__footer > p {
+  margin: 0;
+  color: #8b8d84;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 10px;
+}
+
+.pg-form__footer > p span {
+  color: #a36c43;
+}
+
+.pg-form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 50px;
+  padding: 0 23px;
+  border: 1px solid #103326;
+  background: #103326;
+  color: #ffffff;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.pg-form-submit:hover {
+  background: #a3835c;
+  border-color: #a3835c;
+  transform: translateY(-2px);
+}
+
+.pg-form-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pg-form-submit svg {
+  font-size: 15px;
+}
+
+.pg-form__privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #85897e;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.pg-form__privacy svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #8a704e;
+  font-size: 13px;
+}
+
+/* ============================================================
+   CONFIRMATION STATE
+   ============================================================ */
+
+.pg-form-confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  flex: 1;
+  padding: 25px 0 45px;
+}
+
+.pg-form-confirmation__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  margin-bottom: 30px;
+  border-radius: 50%;
+  background: #e8eee6;
+  color: #315b3e;
+  font-size: 28px;
+}
+
+.pg-form-confirmation h3 {
+  margin: 0 0 15px;
+  color: #10291d;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 45px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.pg-form-confirmation > p {
+  max-width: 400px;
+  margin: 0 0 20px;
+  color: #73796f;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.pg-form-confirmation .pg-form-confirmation__email {
+  margin-bottom: 30px;
+  color: #8a704e;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   RESPONSIVE — TABLET
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .pg-modal {
+    grid-template-columns: 0.65fr 1.35fr;
+    max-height: 94vh;
+  }
+
+  .pg-modal__visual-content {
+    padding: 30px;
+  }
+
+  .pg-modal__main {
+    padding: 65px 35px 35px;
+  }
+
+  .pg-modal__heading h2 {
+    font-size: 52px;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE
+   ============================================================ */
+
+@media (max-width: 650px) {
+  .pg-modal-backdrop {
+    align-items: flex-start;
+    padding: 12px;
+    overflow-y: auto;
+  }
+
+  .pg-modal {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: none;
+    min-height: 0;
+    margin: auto 0;
+    border-radius: 3px;
+  }
+
+  .pg-modal__visual {
+    min-height: 175px;
+    flex-shrink: 0;
+  }
+
+  .pg-modal__visual-content {
+    min-height: 175px;
+    padding: 22px 24px;
+  }
+
+  .pg-modal__brand {
+    font-size: 9px;
+  }
+
+  .pg-modal__visual-bottom {
+    max-width: 80%;
+  }
+
+  .pg-modal__visual-bottom > span {
+    margin-bottom: 9px;
+    font-size: 8px;
+  }
+
+  .pg-modal__visual-bottom h3 {
+    margin-bottom: 0;
+    font-size: 38px;
+  }
+
+  .pg-modal__visual-bottom p {
+    display: none;
+  }
+
+  .pg-modal__visual-number {
+    right: 15px;
+    bottom: 10px;
+    font-size: 80px;
+  }
+
+  .pg-modal__main {
+    overflow: visible;
+    padding: 42px 23px 28px;
+  }
+
+  .pg-modal__close {
+    top: 15px;
+    right: 15px;
+    width: 34px;
+    height: 34px;
+    background: #f8f6ef;
+  }
+
+  .pg-modal__heading {
+    margin-bottom: 27px;
+    padding-right: 0;
+  }
+
+  .pg-modal__eyebrow {
+    margin-bottom: 14px;
+    font-size: 8px;
+  }
+
+  .pg-modal__heading h2 {
+    max-width: 90%;
+    font-size: 47px;
+  }
+
+  .pg-modal__heading p {
+    font-size: 11px;
+  }
+
+  .pg-form__grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .pg-form-field--full {
+    grid-column: auto;
+  }
+
+  .pg-form__footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .pg-form-submit {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .pg-form__privacy {
+    font-size: 9px;
+  }
+
+  .pg-form-confirmation {
+    padding: 20px 0;
+  }
+}
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-modal-backdrop,
+  .pg-modal,
+  .pg-modal__close,
+  .pg-form-submit {
+    animation: none;
+    transition: none;
+  }
+}
